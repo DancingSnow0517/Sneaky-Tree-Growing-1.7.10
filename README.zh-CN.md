@@ -11,9 +11,13 @@
 
 ## 下载
 
-`build/libs/sneaky_tree_growing-1.7.10-0.0.1-GTNH.jar`
+从 [Releases](https://github.com/WAP2080560553/Sneaky-Tree-Growing-1.7.10/releases/latest) 下载 jar，
+或从任意一次 [Actions 构建](https://github.com/WAP2080560553/Sneaky-Tree-Growing-1.7.10/actions/workflows/build.yml)
+的 `sneaky_tree_growing-1.7.10` 产物下载。
 
 放入 1.7.10 Forge 客户端或服务端的 `.minecraft/mods` 目录即可。
+
+每次推送到 `main` 都会由 CI 构建；推送 `v*` 标签会额外发布一个附带 jar 的 Release。
 
 ## 运行要求
 
@@ -148,7 +152,9 @@ Pam 的水果树苗继承的是 `BlockFlower` 而非 `BlockSapling`（为了支�
 ## 构建
 
 构建需要 JDK 25 来**运行 Gradle**（RetroFuturaGradle 编译于较新的 JVM），
-以及 JDK 8 toolchain 来编译模组。`gradle.properties` 固定了 toolchain 的搜索路径。
+以及 JDK 8 toolchain 来编译模组。toolchain 自动探测会找到本机已安装的 JDK 8；
+在 CI 上 JDK 位于工具缓存而非厂商目录，因此工作流通过
+`org.gradle.java.installations.paths` 显式传入 JDK 8 路径。
 
 ```bash
 export JAVA_HOME="C:/Program Files/Zulu/zulu-25"

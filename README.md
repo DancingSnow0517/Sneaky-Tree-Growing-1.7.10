@@ -11,9 +11,13 @@ the `Tree-Meal-Chance` value divided by 120 is the per-tick probability, and a c
 
 ## Download
 
-`build/libs/sneaky_tree_growing-1.7.10-0.0.1-GTNH.jar`
+Grab the jar from [Releases](https://github.com/WAP2080560553/Sneaky-Tree-Growing-1.7.10/releases/latest),
+or from the `sneaky_tree_growing-1.7.10` artifact of any [Actions run](https://github.com/WAP2080560553/Sneaky-Tree-Growing-1.7.10/actions/workflows/build.yml).
 
 Drop it into `.minecraft/mods` on a 1.7.10 Forge client or server.
+
+Every push to `main` is built by CI; pushing a `v*` tag additionally publishes a release
+with the jar attached.
 
 ## Requirements
 
@@ -155,7 +159,9 @@ These are genuine defects in the 1.19 code that would be carried over by a liter
 ## Building
 
 The build needs a JDK 25 to *run Gradle* (RetroFuturaGradle is compiled for a newer JVM) and a
-JDK 8 toolchain to compile the mod. `gradle.properties` pins the toolchain search path.
+JDK 8 toolchain to compile the mod. Toolchain auto-detection finds a locally installed JDK 8; on
+CI, where JDKs live in the tool cache rather than a vendor directory, the workflow passes the
+JDK 8 path explicitly through `org.gradle.java.installations.paths`.
 
 ```bash
 export JAVA_HOME="C:/Program Files/Zulu/zulu-25"
