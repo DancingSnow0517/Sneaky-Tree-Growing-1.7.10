@@ -21,7 +21,7 @@ Drop it into `.minecraft/mods` on a 1.7.10 Forge client or server.
 |---|---|
 | Minecraft | 1.7.10 |
 | Forge | 10.13.4.1614 or newer |
-| Java | 8 25 |
+| Java | 8 or 25 |
 
 ### Version numbering
 
