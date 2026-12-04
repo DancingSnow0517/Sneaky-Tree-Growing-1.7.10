@@ -21,7 +21,7 @@ Drop it into `.minecraft/mods` on a 1.7.10 Forge client or server.
 |---|---|
 | Minecraft | 1.7.10 |
 | Forge | 10.13.4.1614 or newer |
-| Java | 8 |
+| Java | 8 25 |
 
 ### Version numbering
 
@@ -29,6 +29,10 @@ The version is `0.0.1-GTNH`, following the GTNH addon convention
 (`<mcversion>-<modversion>`, so `1.7.10-0.0.1-GTNH` in-game). It starts at `0.0.1` rather than
 `1.10.0` because this is a fresh port with its own change history, not a continuation of the
 1.19 release line.
+
+## Project Description
+
+This project is primarily developed using AI-generated code, so compatibility and user experience may not be fully polished. Issues or PRs are welcome.
 
 ## How it works
 
