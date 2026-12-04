@@ -1,0 +1,5 @@
+# Sneaky Tree Growing - 1.7.10 port
+# Upstream colour codes are carried over; 1.7.10 uses the same section-sign syntax.
+
+sneakytreegrowing.message.prefix=§8§l[§7Sneaky §6Tree §7Growing§8§l]
+sneakytreegrowing.message.insufficient.bone_meal=§cNot enough Bone Meal in Inventory

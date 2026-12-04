@@ -1,0 +1,25 @@
+# --- Gradle / Java ---
+.gradle/
+build/
+out/
+bin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+.vscode/
+
+# --- Minecraft dev workspace (RFG) ---
+run/
+runs/
+run-*/
+
+# --- OS ---
+Thumbs.db
+.DS_Store
