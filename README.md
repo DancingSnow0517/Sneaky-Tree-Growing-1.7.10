@@ -25,7 +25,7 @@ with the jar attached.
 |---|---|
 | Minecraft | 1.7.10 |
 | Forge | 10.13.4.1614 or newer |
-| Java | 8 or 25 |
+| Java | 8 (building the mod needs JDK 25) |
 
 ### Version numbering
 

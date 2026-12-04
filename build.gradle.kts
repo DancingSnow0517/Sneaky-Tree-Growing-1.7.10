@@ -14,9 +14,10 @@ base {
 }
 
 java {
+    // Java 8 for the mod itself. No vendor is pinned: locally that resolves to
+    // Azul Zulu, and on CI to whatever JDK 8 setup-java installed (Temurin).
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(8))
-        vendor.set(org.gradle.jvm.toolchain.JvmVendorSpec.AZUL)
     }
     withSourcesJar()
 }
