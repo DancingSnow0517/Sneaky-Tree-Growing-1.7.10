@@ -14,9 +14,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemDye;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.FoodStats;
-import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 import net.qubikstudios.sneakytreegrowing.compat.CropsNHCompat;
@@ -338,11 +336,7 @@ public final class Core {
         if (!(player instanceof EntityPlayerMP)) {
             return;
         }
-        EntityPlayerMP serverPlayer = (EntityPlayerMP) player;
-        if (serverPlayer.playerNetServerHandler == null) {
-            return;
-        }
-        serverPlayer.addChatMessage(new ChatComponentText(StatCollector.translateToLocal(translationKey)));
+        ClientLocaleMessenger.sendMessage((EntityPlayerMP) player, translationKey);
     }
 
     private static boolean boneMealEffect(World world, EntityPlayer player, int x, int y, int z) {

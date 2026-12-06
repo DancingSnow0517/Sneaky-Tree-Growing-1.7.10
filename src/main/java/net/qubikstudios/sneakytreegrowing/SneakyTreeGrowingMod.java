@@ -2,6 +2,7 @@ package net.qubikstudios.sneakytreegrowing;
 
 import net.qubikstudios.sneakytreegrowing.config.AllowedBlockListConfig;
 import net.qubikstudios.sneakytreegrowing.config.MainConfig;
+import net.qubikstudios.sneakytreegrowing.functions.ClientLocaleMessenger;
 import net.qubikstudios.sneakytreegrowing.functions.PlayerTickListener;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -19,7 +20,8 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     modid = SneakyTreeGrowingMod.MODID,
     name = SneakyTreeGrowingMod.NAME,
     version = SneakyTreeGrowingMod.VERSION,
-    acceptedMinecraftVersions = "[1.7.10]")
+    acceptedMinecraftVersions = "[1.7.10]",
+    acceptableRemoteVersions = "*")
 public final class SneakyTreeGrowingMod {
 
     public static final String MODID = "sneaky_tree_growing";
@@ -39,6 +41,7 @@ public final class SneakyTreeGrowingMod {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        ClientLocaleMessenger.init();
         // 1.7.10 has no @Mod.EventBusSubscriber, so the listener is registered by hand.
         // TickEvent lives on FML's own bus, NOT on MinecraftForge.EVENT_BUS: registering the
         // player tick listener on the Forge bus silently never fires.
