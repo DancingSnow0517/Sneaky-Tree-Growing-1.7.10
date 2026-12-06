@@ -1,12 +1,13 @@
 package net.qubikstudios.sneakytreegrowing;
 
+import net.qubikstudios.sneakytreegrowing.config.AllowedBlockListConfig;
+import net.qubikstudios.sneakytreegrowing.config.MainConfig;
+import net.qubikstudios.sneakytreegrowing.functions.PlayerTickListener;
+
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import net.qubikstudios.sneakytreegrowing.config.AllowedBlockListConfig;
-import net.qubikstudios.sneakytreegrowing.config.MainConfig;
-import net.qubikstudios.sneakytreegrowing.functions.PlayerTickListener;
 
 /**
  * Sneaky Tree Growing, ported to Minecraft 1.7.10.
@@ -15,16 +16,15 @@ import net.qubikstudios.sneakytreegrowing.functions.PlayerTickListener;
  * 1.19 Forge version of {@code Qubik-Studios/Sneaky-Tree-Growing}.
  */
 @Mod(
-        modid = SneakyTreeGrowingMod.MODID,
-        name = SneakyTreeGrowingMod.NAME,
-        version = SneakyTreeGrowingMod.VERSION,
-        acceptedMinecraftVersions = "[1.7.10]"
-)
+    modid = SneakyTreeGrowingMod.MODID,
+    name = SneakyTreeGrowingMod.NAME,
+    version = SneakyTreeGrowingMod.VERSION,
+    acceptedMinecraftVersions = "[1.7.10]")
 public final class SneakyTreeGrowingMod {
 
     public static final String MODID = "sneaky_tree_growing";
     public static final String NAME = "Sneaky Tree Growing";
-    public static final String VERSION = "1.7.10-0.0.2-GTNH";
+    public static final String VERSION = Tags.VERSION;
 
     @Mod.Instance(MODID)
     public static SneakyTreeGrowingMod instance;
@@ -33,7 +33,8 @@ public final class SneakyTreeGrowingMod {
     public void preInit(FMLPreInitializationEvent event) {
         MainConfig.init(event);
         AllowedBlockListConfig.init(event);
-        event.getModLog().info("Sneaky Tree Growing {} loading for Minecraft 1.7.10", VERSION);
+        event.getModLog()
+            .info("Sneaky Tree Growing {} loading for Minecraft 1.7.10", VERSION);
     }
 
     @Mod.EventHandler
@@ -41,6 +42,8 @@ public final class SneakyTreeGrowingMod {
         // 1.7.10 has no @Mod.EventBusSubscriber, so the listener is registered by hand.
         // TickEvent lives on FML's own bus, NOT on MinecraftForge.EVENT_BUS: registering the
         // player tick listener on the Forge bus silently never fires.
-        FMLCommonHandler.instance().bus().register(new PlayerTickListener());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new PlayerTickListener());
     }
 }
