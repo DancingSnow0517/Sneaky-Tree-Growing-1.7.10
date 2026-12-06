@@ -189,13 +189,22 @@ public final class Core {
      *         including Pam's HarvestCraft, whose 120 crops are all {@code BlockPamCrop
      *         extends BlockCrops}. Blocks registered under a {@code crop*} Ore Dictionary name
      *         and classes whose name says "crop" are matched too, for mods that go their own
-     *         way.</li>
+     *         way. Fruit blocks are matched here as well, so the default configuration
+     *         fertilises hanging tree fruit without any extra setup.</li>
+     *     <li>{@code minecraft:fruits}: fruit blocks only, for players who want to fertilise
+     *         fruit but not crops.</li>
      *     <li>{@code minecraft:saplings}: any {@link BlockSapling} subclass, plus the
      *         {@code treeSapling} Ore Dictionary name, plus classes named "*Sapling" (Pam's
      *         fruit saplings extend {@code BlockFlower} for flower-pot support).</li>
      * </ul>
      * Every other entry is treated as an Ore Dictionary name, the closest 1.7.10 equivalent of
      * a tag, so {@code Tag-List} is also the place to add cross-mod compatibility.
+     * <p>
+     * Fruit blocks need the class-name heuristic because they are not crops at all: Pam's
+     * {@code BlockPamFruit extends Block} and {@code BlockPamFruitingLog extends
+     * BlockRotatedPillar}, neither of which is a {@link BlockCrops} or {@link IGrowable}. They
+     * still answer {@code BonemealEvent} through HarvestCraft's own handler, so once they are
+     * selected here {@code ItemDye#applyBonemeal} grows them normally.
      */
     private static boolean matchesTag(Block block, int meta, String registryName, String tag) {
         if (tag == null) {
@@ -206,8 +215,12 @@ public final class Core {
             return false;
         }
 
+        if ("minecraft:fruits".equals(trimmed) || "fruits".equals(trimmed)) {
+            return isFruitBlock(block);
+        }
+
         if ("minecraft:crops".equals(trimmed) || "crops".equals(trimmed)) {
-            if (block instanceof BlockCrops || classNameContains(block, "crop")) {
+            if (block instanceof BlockCrops || classNameContains(block, "crop") || isFruitBlock(block)) {
                 return true;
             }
             for (int i = 0; i < CROP_ORE_NAMES.length; i++) {
@@ -226,6 +239,19 @@ public final class Core {
         }
 
         return matchesOreDictionary(block, meta, trimmed);
+    }
+
+    /**
+     * Whether a block is a fruit hanging on a tree.
+     * <p>
+     * 1.7.10 gives no way to ask this: HarvestCraft's fruit is a plain {@code Block} with no
+     * interface, no Ore Dictionary entry and no shared base class beyond {@code Block}. The
+     * class name is the only signal available, and it is the same heuristic already used for
+     * crops and saplings above. It catches both {@code BlockPamFruit} (the hanging fruit) and
+     * {@code BlockPamFruitingLog} (cinnamon, maple, paperbark).
+     */
+    private static boolean isFruitBlock(Block block) {
+        return classNameContains(block, "fruit");
     }
 
     /**

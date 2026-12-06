@@ -29,8 +29,8 @@ with the jar attached.
 
 ### Version numbering
 
-The version is `0.0.1-GTNH`, following the GTNH addon convention
-(`<mcversion>-<modversion>`, so `1.7.10-0.0.1-GTNH` in-game). It starts at `0.0.1` rather than
+The version is `0.0.2-GTNH`, following the GTNH addon convention
+(`<mcversion>-<modversion>`, so `1.7.10-0.0.2-GTNH` in-game). It starts at `0.0.1` rather than
 `1.10.0` because this is a fresh port with its own change history, not a continuation of the
 1.19 release line.
 
@@ -90,14 +90,22 @@ modded crops are actually built in 1.7.10:
 
 | `Tag-List` entry | Matches |
 |---|---|
-| `minecraft:crops` | every `BlockCrops` subclass, plus blocks under a `crop*` Ore Dictionary name, plus blocks whose class name contains "crop" |
+| `minecraft:crops` | every `BlockCrops` subclass, plus blocks under a `crop*` Ore Dictionary name, plus blocks whose class name contains "crop", plus tree fruit (see `minecraft:fruits`) |
 | `minecraft:saplings` | every `BlockSapling` subclass, plus the `treeSapling` Ore Dictionary name, plus blocks whose class name contains "sapling" |
+| `minecraft:fruits` | blocks whose class name contains "fruit" — the fruit hanging on Pam's HarvestCraft trees |
 | anything else | that **Ore Dictionary** name, e.g. `treeSapling`, `cropWheat`, `logWood` |
 
 The class-hierarchy match is what makes modded crops work without listing them: Pam's
 HarvestCraft's 120 crops are all `BlockPamCrop extends BlockCrops`, so `minecraft:crops` covers
 every one of them. Pam's fruit saplings extend `BlockFlower` rather than `BlockSapling` (for
 flower-pot support), which is why the class-name check exists alongside the `instanceof` test.
+
+`minecraft:fruits` exists because a fruit is not a crop at all. Pam's `BlockPamFruit extends
+Block` and `BlockPamFruitingLog extends BlockRotatedPillar` — neither implements `IGrowable`,
+`IPlantable` or `BlockCrops`, and HarvestCraft registers no Ore Dictionary name for them. They
+still respond to Bone Meal through HarvestCraft's own `BonemealEvent` handler, so they grow
+normally once they are selected here. The class name is the only signal 1.7.10 offers, which is
+the same heuristic already used for crops and saplings.
 
 `Tag-List` is therefore the natural place for cross-mod compatibility on 1.7.10, because most
 1.7.10 mods register their crops and saplings in the Ore Dictionary.
@@ -188,12 +196,25 @@ The port was tested against a real `WorldServer` on a flat world, not just compi
 | `Use-Inventory-Bone-Meal = true`, 5 Bone Meal | exactly 5 crops advanced, inventory drained to 0 |
 | Latch reset after releasing sneak | `isSneaked` returned to `false` |
 | Modded crop (`BlockCrops` subclass outside `minecraft:`) | matched, 9/9 grown, stone/dirt not matched |
+| HarvestCraft-style tree fruit (plain `Block`, class name `*Fruit`, grown via `BonemealEvent`) | matched, 5/5 ripened, unrelated control block untouched |
+| Same fruit test with the fruit matching disabled | 0/5 ripened in 400 scans — reproduces the reported bug |
 
 ## Compatibility with Pam's HarvestCraft
 
-Tested against `harvestcraft-1.3.15-GTNH.jar`. Its crops are `BlockPamCrop extends BlockCrops
-implements IPlantable`, so the default `Tag-List` picks up all 120 of them with no configuration.
-Its fruit saplings extend `BlockFlower` and are picked up by the `saplings` class-name check.
+Tested against `harvestcraft-1.3.15-GTNH.jar`.
+
+**Crops.** `BlockPamCrop extends BlockCrops implements IPlantable`, so the default `Tag-List`
+picks up all 120 of them with no configuration.
+
+**Saplings.** They extend `BlockFlower` and are picked up by the `saplings` class-name check.
+
+**Tree fruit.** The fruit hanging on a grown HarvestCraft tree is `BlockPamFruit extends Block`;
+the trunk of a fruit log tree is `BlockPamFruitingLog extends BlockRotatedPillar`. Neither is a
+crop, neither implements `IGrowable`, and HarvestCraft registers no Ore Dictionary name for
+them, so the earlier build skipped them entirely — they were never fed Bone Meal. They are
+handled now through `minecraft:fruits`, which is in the default `Tag-List` and is also part of
+the `minecraft:crops` entry, so existing configurations work without editing. HarvestCraft's
+own `BonemealEvent` handler does the actual growth once the block is selected.
 
 If a mod's crops still are not affected, add its block registry name to `Block-List`, e.g.
 `harvestcraft:pamblackberryCrop`, or add its Ore Dictionary name to `Tag-List`.

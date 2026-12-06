@@ -45,7 +45,8 @@ public final class AllowedBlockListConfig {
 
     private static final List<String> DEFAULT_TAG_LIST = Arrays.asList(
             "minecraft:crops",
-            "minecraft:saplings"
+            "minecraft:saplings",
+            "minecraft:fruits"
     );
 
     private static Configuration configuration;
@@ -87,7 +88,9 @@ public final class AllowedBlockListConfig {
                 DEFAULT_TAG_LIST.toArray(new String[DEFAULT_TAG_LIST.size()]),
                 "Here you can add block tags for easier use of this mod.\n"
                         + "1.7.10 has no block tags: entries are Ore Dictionary names (treeSapling, cropWheat, ...)\n"
-                        + "or the compatibility pseudo-tags minecraft:crops and minecraft:saplings."
+                        + "or the compatibility pseudo-tags minecraft:crops, minecraft:saplings and minecraft:fruits.\n"
+                        + "minecraft:crops covers crops, saplings and tree fruit; minecraft:fruits covers only\n"
+                        + "the fruit hanging on Pam's HarvestCraft trees."
         );
         blockList = new ArrayList<String>(Arrays.asList(blocks));
         tagList = new ArrayList<String>(Arrays.asList(tags));

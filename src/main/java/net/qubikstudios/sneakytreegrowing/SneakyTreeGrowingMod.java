@@ -24,7 +24,7 @@ public final class SneakyTreeGrowingMod {
 
     public static final String MODID = "sneaky_tree_growing";
     public static final String NAME = "Sneaky Tree Growing";
-    public static final String VERSION = "1.7.10-0.0.1-GTNH";
+    public static final String VERSION = "1.7.10-0.0.2-GTNH";
 
     @Mod.Instance(MODID)
     public static SneakyTreeGrowingMod instance;

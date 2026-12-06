@@ -7,7 +7,7 @@ plugins {
 group = "net.qubikstudios"
 // The jar name already carries the Minecraft version through archivesName, so the project
 // version stays at the mod version to avoid "1.7.10-1.7.10-0.0.1-GTNH".
-version = "0.0.1-GTNH"
+version = "0.0.2-GTNH"
 
 base {
     archivesName.set("sneaky_tree_growing-1.7.10")
