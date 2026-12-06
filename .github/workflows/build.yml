@@ -101,6 +101,11 @@ jobs:
           同时修正了上游 1.19 代码里的一个缺陷：以前每个匹配条目都会触发一次骨粉效果，
           一个方块同时命中 `Block-List` 和 `Tag-List` 时会被催两次；现在只匹配一次、施加一次。
 
+          树上挂着的果子也能催熟了。HarvestCraft 的 `BlockPamFruit` 与 `BlockPamFruitingLog`
+          既不是作物、也没实现 `IGrowable`、也没有注册矿辞名，以前完全不会被本模组处理。
+          新增 `minecraft:fruits` 伪标签按类名匹配 `*Fruit*` 方块，并把它并入 `minecraft:crops`，
+          所以已有的 `blockList.cfg` 不用改动就能生效。果子会被推进到成熟 meta 2。
+
           **安装**：把 jar 放进 `.minecraft/mods`。需要 Minecraft 1.7.10 与 Forge 10.13.4.1614+。
           NOTES
           cat notes.md
